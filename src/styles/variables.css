@@ -1,0 +1,33 @@
+/*
+  Design tokens voor Arcana Library.
+  Vul deze waarden aan/pas ze aan op basis van je Figma-schermontwerpen
+  (kleuren, fonts, spacing) zodra je die erbij pakt.
+*/
+:root {
+  /* Kleuren - overgenomen uit Figma (Arcana navbar/catalogus) */
+  --color-background: #15121f;
+  --color-surface: #1f1a2c;
+  --color-surface-active: #2a2438;
+  --color-primary: #7c5cff;
+  --color-accent: #e3c179;
+  --color-text: #ece9f5;
+  --color-text-muted: #a79fc4;
+  --color-border: #2e2840;
+  --color-error: #e5484d;
+  --color-success: #3ecf8e;
+
+  /* Typografie */
+  --font-heading: "Cinzel", "Georgia", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Spacing schaal */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* Overig */
+  --radius-md: 8px;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
