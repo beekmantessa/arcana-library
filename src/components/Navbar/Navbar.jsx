@@ -70,11 +70,11 @@ export default function Navbar() {
       <nav className={styles.navLinks} aria-label="Hoofdnavigatie">
         <NavLink to="/" end className={linkClassName}>
           <BookIcon />
-          Ontdekken
+          Home
         </NavLink>
         <NavLink to="/bookshelf" className={linkClassName}>
           <BookmarkIcon />
-          Plank
+          Boekenplank
         </NavLink>
         <NavLink to="/lists" className={linkClassName}>
           <ListIcon />
