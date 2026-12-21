@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
 import { searchBooks } from "../api/openLibraryApi";
 
-// Voorbeeld custom hook die een zoekopdracht naar Open Library afhandelt,
-// inclusief loading- en error-state (nodig voor criterium 3.4: errors en
-// laadtijd communiceren in de UI).
-export function useBooks(query) {
+// Custom hook die boeken ophaalt bij Open Library, inclusief loading- en error-state
+export function useBooks(query, { limit = 20, sort } = {}) {
   const [books, setBooks] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -21,7 +19,7 @@ export function useBooks(query) {
       setIsLoading(true);
       setError(null);
       try {
-        const results = await searchBooks(query);
+        const results = await searchBooks(query, { limit, sort });
         if (!isCancelled) setBooks(results);
       } catch (err) {
         if (!isCancelled) setError(err.message);
@@ -32,12 +30,11 @@ export function useBooks(query) {
 
     fetchBooks();
 
-    // Voorkomt state-updates als de component al is unmount't
-    // (bijv. gebruiker navigeert weg tijdens het laden).
+    // Voorkomt state-updates als de component al weg is
     return () => {
       isCancelled = true;
     };
-  }, [query]);
+  }, [query, limit, sort]);
 
   return { books, isLoading, error };
 }

@@ -1,0 +1,83 @@
+.row {
+    margin-top: var(--space-xl);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-sm);
+}
+
+.title {
+    margin: 0;
+    font-size: 1.3rem;
+    font-variant: small-caps;
+}
+
+.label {
+    margin-left: auto;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.carousel {
+    position: relative;
+}
+
+.books {
+    display: flex;
+    gap: var(--space-lg);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* verbergt de scrollbalk (Firefox) */
+    padding-bottom: var(--space-sm);
+}
+
+.books::-webkit-scrollbar {
+    display: none; /* verbergt de scrollbalk (Chrome, Safari) */
+}
+
+.books > * {
+    flex: 0 0 160px;
+    scroll-snap-align: start;
+}
+
+.arrow {
+    position: absolute;
+    top: 35%;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.arrow:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.arrowLeft {
+    left: -20px;
+}
+
+.arrowRight {
+    right: -20px;
+}
+
+.message {
+    color: var(--color-text-muted);
+}
+
+.error {
+    color: var(--color-error);
+}

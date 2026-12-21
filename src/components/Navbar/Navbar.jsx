@@ -2,9 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useAuthContext } from "../../context/AuthContext";
 import styles from "./Navbar.module.css";
 
-// Simpele inline SVG-iconen, zodat we geen extra icon-library-dependency
-// nodig hebben. Elk icoon is een losse functie zodat de JSX in de render
-// hieronder leesbaar blijft.
+
 function BookIcon() {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -70,11 +68,11 @@ export default function Navbar() {
       <nav className={styles.navLinks} aria-label="Hoofdnavigatie">
         <NavLink to="/" end className={linkClassName}>
           <BookIcon />
-          Ontdekken
+          Home
         </NavLink>
         <NavLink to="/bookshelf" className={linkClassName}>
           <BookmarkIcon />
-          Plank
+          Boekenplank
         </NavLink>
         <NavLink to="/lists" className={linkClassName}>
           <ListIcon />
