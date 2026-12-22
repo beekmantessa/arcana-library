@@ -3,7 +3,6 @@ import { OPEN_LIBRARY_BASE_URL, OPEN_LIBRARY_COVERS_URL } from "./config";
 /**
  * Zoek boeken op titel, auteur of trefwoord.
  * Met sort kun je de volgorde bepalen, bijv. "readinglog" (meest gelezen).
- * Voorbeeld: searchBooks("fourth wing", { limit: 10 })
  */
 export async function searchBooks(query, { limit = 20, sort } = {}) {
   const params = new URLSearchParams({ q: query, limit });
@@ -20,8 +19,7 @@ export async function searchBooks(query, { limit = 20, sort } = {}) {
 }
 
 /**
- * Haal details van één boek/work op via het Open Library work-ID
- * (bijv. "OL15626917W").
+ * Haal details van één boek op via het Open Library work-ID.
  */
 export async function getWorkDetails(workId) {
   const url = `${OPEN_LIBRARY_BASE_URL}/works/${workId}.json`;
@@ -33,7 +31,7 @@ export async function getWorkDetails(workId) {
 }
 
 /**
- * Haal auteursinformatie op via het Open Library auteurs-ID (bijv. "OL33421A").
+ * Haal auteursinformatie op via het Open Library auteurs-ID.
  */
 export async function getAuthorDetails(authorId) {
   const url = `${OPEN_LIBRARY_BASE_URL}/authors/${authorId}.json`;
@@ -46,7 +44,6 @@ export async function getAuthorDetails(authorId) {
 
 /**
  * Bouw een cover-image URL. size is "S", "M" of "L".
- * Voorbeeld: getCoverUrl(8225261, "M")
  */
 export function getCoverUrl(coverId, size = "M") {
   if (!coverId) return null;

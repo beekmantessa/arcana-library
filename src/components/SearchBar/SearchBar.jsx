@@ -1,6 +1,6 @@
 import styles from "./SearchBar.module.css";
 
-// Herbruikbare zoekbalk. De ouder bewaart wat er getypt is (value)
+// Herbruikbare zoekbalk. De parent bewaart de value
 // en krijgt via callback props te horen wat de gebruiker doet.
 function SearchBar({ value, onChange, onSearch, placeholder = "Zoeken…" }) {
     function handleSubmit(event) {

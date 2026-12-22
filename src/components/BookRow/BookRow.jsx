@@ -3,7 +3,7 @@ import BookCard from "../BookCard/BookCard.jsx";
 import { toBookCardProps } from "../../api/openLibraryApi";
 import styles from "./BookRow.module.css";
 
-// Eén horizontale, swipebare rij boeken met titel, zoals "Nieuw" of "Populair".
+// Eén horizontale rij boeken met titel, zoals "Nieuw" of "Populair".
 function BookRow({ title, label, books, isLoading, error }) {
     // Verwijzing naar de scrollbare rij, zodat de pijlknoppen hem kunnen verschuiven
     const scrollRef = useRef(null);

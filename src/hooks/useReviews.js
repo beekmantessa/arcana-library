@@ -3,7 +3,6 @@ import { getReviewsForBook, createReview } from "../api/noviApi";
 import { useAuthContext } from "../context/AuthContext";
 
 // openLibraryWorkId is het Open Library work-ID van het boek (bijv. "OL15626917W"),
-// niet een NOVI-eigen boek-ID (want boeken staan niet in de NOVI database).
 export function useReviews(openLibraryWorkId) {
   const { token, user } = useAuthContext();
   const [reviews, setReviews] = useState([]);

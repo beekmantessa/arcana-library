@@ -53,7 +53,6 @@ export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuthContext();
 
   // NavLink geeft automatisch een "active" class mee aan de className-functie
-  // hieronder, zodat de huidige pagina de gouden "pil"-stijl krijgt zoals in Figma.
   function linkClassName({ isActive }) {
     return isActive ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink;
   }
