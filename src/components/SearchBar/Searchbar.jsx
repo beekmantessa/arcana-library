@@ -1,23 +1,11 @@
-import { useState } from "react";
 import styles from "./SearchBar.module.css";
 
-// Herbruikbare zoekbalk. De component houdt zelf bij wat er getypt wordt,
-// en meldt via callback props aan zijn ouder wanneer er gezocht of gewist wordt.
-function SearchBar({ placeholder = "Zoeken…", onSearch, onClear }) {
-    const [input, setInput] = useState("");
-
+// Herbruikbare zoekbalk. De ouder bewaart wat er getypt is (value)
+// en krijgt via callback props te horen wat de gebruiker doet.
+function SearchBar({ value, onChange, onSearch, placeholder = "Zoeken…" }) {
     function handleSubmit(event) {
         event.preventDefault(); // voorkomt dat de pagina herlaadt
-        onSearch(input.trim());
-    }
-
-    function handleChange(event) {
-        const value = event.target.value;
-        setInput(value);
-        // Zoekbalk leeggemaakt? Laat de ouder weten dat de resultaten weg mogen
-        if (value === "") {
-            onClear();
-        }
+        onSearch();
     }
 
     return (
@@ -30,8 +18,8 @@ function SearchBar({ placeholder = "Zoeken…", onSearch, onClear }) {
                 type="search"
                 className={styles.input}
                 placeholder={placeholder}
-                value={input}
-                onChange={handleChange}
+                value={value}
+                onChange={(event) => onChange(event.target.value)}
             />
             <button type="submit" className={styles.button}>
                 Zoeken
