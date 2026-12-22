@@ -3,6 +3,7 @@ import { useBooks } from "../../hooks/useBooks";
 import { toBookCardProps } from "../../api/openLibraryApi";
 import BookCard from "../../components/BookCard/BookCard.jsx";
 import BookRow from "../../components/BookRow/BookRow.jsx";
+import SearchBar from "../../components/SearchBar/SearchBar.jsx";
 import styles from "./Home.module.css";
 
 // Zoekopdracht voor Open Library: fantasy, sciencefiction en dystopie
@@ -35,18 +36,16 @@ function Home() {
         popularBooks.books.filter((book) => !newBookKeys.includes(book.key))
     );
 
-    function handleSubmit(event) {
-        event.preventDefault(); // voorkomt dat de pagina herlaadt
-        setSearchQuery(searchInput.trim());
-    }
-
-    function handleInputChange(event) {
-        const value = event.target.value;
+    function handleInputChange(value) {
         setSearchInput(value);
         // Zoekbalk leeggemaakt? Dan ook de resultaten weghalen
         if (value === "") {
             setSearchQuery("");
         }
+    }
+
+    function handleSearch() {
+        setSearchQuery(searchInput.trim());
     }
 
     function clearSearch() {
@@ -63,22 +62,12 @@ function Home() {
                     Vind fantasy en young adult die je niet meer weglegt.
                 </p>
 
-                <form className={styles.searchForm} onSubmit={handleSubmit} role="search">
-                    <label htmlFor="search" className={styles.visuallyHidden}>
-                        Zoek op titel of auteur
-                    </label>
-                    <input
-                        id="search"
-                        type="search"
-                        className={styles.searchInput}
-                        placeholder="Zoek op titel of auteur…"
-                        value={searchInput}
-                        onChange={handleInputChange}
-                    />
-                    <button type="submit" className={styles.searchButton}>
-                        Zoeken
-                    </button>
-                </form>
+                <SearchBar
+                    value={searchInput}
+                    onChange={handleInputChange}
+                    onSearch={handleSearch}
+                    placeholder="Zoek op titel of auteur…"
+                />
             </section>
 
             {searchQuery && (
