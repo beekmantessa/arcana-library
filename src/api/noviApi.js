@@ -1,12 +1,5 @@
 import { NOVI_API_BASE_URL, NOVI_PROJECT_ID } from "./config";
 
-// Let op: de NOVI Dynamic API biedt GEEN self-service registratie-endpoint.
-// Gebruikers worden vooraf gedefinieerd in het JSON-configuratiebestand
-// (zie novi-api-config.json in de root van dit project, "users"-array).
-// Zie verantwoordingsdocument voor de onderbouwing van deze keuze: het
-// oorspronkelijke functioneel ontwerp ging uit van vrije registratie, maar
-// de API ondersteunt alleen inloggen met vooraf aangemaakte accounts.
-
 async function noviFetch(path, { method = "GET", body, token } = {}) {
   const headers = {
     "Content-Type": "application/json",
@@ -31,8 +24,9 @@ async function noviFetch(path, { method = "GET", body, token } = {}) {
 }
 
 /**
- * Inloggen met een vooraf aangemaakt account (zie novi-api-config.json).
+ * Inloggen met e-mail en wachtwoord.
  * Retourneert { token, user: { email, roles } }.
+ * Het id van de gebruiker staat in de token (zie helpers/decodeToken.js).
  */
 export function loginUser({ email, password }) {
   return noviFetch("/api/login", {
@@ -41,8 +35,24 @@ export function loginUser({ email, password }) {
   });
 }
 
-// Uitloggen vereist geen API-call: de token wordt alleen lokaal verwijderd
-// (zie AuthContext.logout).
+/**
+ * Een nieuw account aanmaken.
+ * Nieuwe gebruikers krijgen standaard de rol "user".
+ */
+export function registerUser({ email, password }) {
+  return noviFetch("/api/users", {
+    method: "POST",
+    body: { email, password, roles: ["user"] },
+  });
+}
+
+/**
+ * Alle gebruikers ophalen.
+ * Gebruiken we om te controleren of een e-mailadres al in gebruik is.
+ */
+export function getUsers() {
+  return noviFetch("/api/users");
+}
 
 // --- Reviews ---
 
