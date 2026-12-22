@@ -1,14 +1,33 @@
 {
   "collections": [
     {
+      "name": "books",
+      "fields": [
+        { "name": "id", "type": "number", "required": true },
+        { "name": "openLibraryWorkId", "type": "string", "required": true, "min": 3, "max": 30 },
+        { "name": "title", "type": "string", "required": true, "min": 1, "max": 200 },
+        { "name": "author", "type": "string", "required": false, "max": 150 },
+        { "name": "summary", "type": "string", "required": false, "max": 5000 },
+        { "name": "coverUrl", "type": "string", "required": false, "max": 300 }
+      ],
+      "permissions": {
+        "GET": ["anonymous", "user", "admin"],
+        "POST": ["user", "admin"],
+        "PUT": ["admin"],
+        "PATCH": ["admin"],
+        "DELETE": ["admin"]
+      }
+    },
+    {
       "name": "reviews",
       "fields": [
         { "name": "id", "type": "number", "required": true },
         { "name": "userId", "type": "number", "required": true },
-        { "name": "openLibraryWorkId", "type": "string", "required": true },
+        { "name": "bookId", "type": "reference:books", "required": true },
         { "name": "title", "type": "string", "required": true, "min": 1, "max": 100 },
         { "name": "content", "type": "string", "required": true, "min": 1, "max": 2000 },
-        { "name": "rating", "type": "number", "required": true, "min": 1, "max": 5 }
+        { "name": "rating", "type": "number", "required": true, "min": 1, "max": 5 },
+        { "name": "createdAt", "type": "date", "required": false, "default": "CurrentDate" }
       ],
       "permissions": {
         "GET": ["anonymous", "user", "admin"],
@@ -38,8 +57,8 @@
       "fields": [
         { "name": "id", "type": "number", "required": true },
         { "name": "listId", "type": "reference:lists", "required": true },
-        { "name": "openLibraryWorkId", "type": "string", "required": true },
-        { "name": "status", "type": "string", "required": true, "min": 1, "max": 20 }
+        { "name": "bookId", "type": "reference:books", "required": true },
+        { "name": "addedAt", "type": "date", "required": false, "default": "CurrentDate" }
       ],
       "permissions": {
         "GET": ["user", "admin"],
@@ -56,8 +75,17 @@
     { "id": 3, "email": "test@arcana.nl", "password": "gebruiker123", "roles": ["user"] }
   ],
   "data": {
+    "books": [],
     "reviews": [],
-    "lists": [],
+    "lists": [
+      { "id": 1, "userId": 2, "name": "Wil ik lezen" },
+      { "id": 2, "userId": 2, "name": "Lees ik nu" },
+      { "id": 3, "userId": 2, "name": "Gelezen" },
+      { "id": 4, "userId": 2, "name": "Favorieten" },
+      { "id": 5, "userId": 3, "name": "Wil ik lezen" },
+      { "id": 6, "userId": 3, "name": "Lees ik nu" },
+      { "id": 7, "userId": 3, "name": "Gelezen" }
+    ],
     "listItems": []
   }
 }
